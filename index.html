@@ -763,7 +763,8 @@ const vis=id=>isClient()&&!!S.visited[id];
 const visitedCount=()=>STAMP_IDS.filter(vis).length;
 /* ---------- Idioma: español / inglés ---------- */
 // Los textos se escriben en español; si el idioma es inglés, se traducen al mostrarse en pantalla.
-const EN={
+const EN={'Palacio Municipal, Palacio de la Gobernación y monumento a Sucre':'City Hall, Government Palace and the Sucre monument','Paseo junto al río, Museo de la Música Popular y restaurantes':'Riverside walk, Popular Music Museum and restaurants','Zona de vida silvestre, ciudad de 1900 y tradiciones del campo':'Wildlife zone, the 1900 city and rural traditions','$1,50 · menores de 5 gratis':'$1.50 · under 5 free','Sendero de orquídeas, mariposario, mirador y zona de picnic':'Orchid trail, butterfly house, viewpoint and picnic area','Recorrido guiado':'Guided tour','Senderos, ciclovías y canchas':'Trails, bike paths and sports courts','Paseo, juegos, patio de comidas y fuentes':'Promenade, playgrounds, food court and fountains','Puente peatonal y plaza Guayarte':'Footbridge and Guayarte plaza','Laguna, áreas verdes y juegos':'Lagoon, green areas and playgrounds','$5 · extranjeros $10':'$5 · foreigners $10','$4 niños · $2,50 adultos mayores':'$4 children · $2.50 seniors','Desde 1 h 15 min':'From 1 h 15 min','Senderos de bosque seco; guía aparte desde $15':'Dry-forest trails; guide extra from $15','Día completo':'Full day','Senderos, manglar y paseo en canoa':'Trails, mangroves and canoe ride',
+
 // Bienvenida e ingreso
 'BY ZEROS3 TRAVEL COMPANY':'BY ZEROS3 TRAVEL COMPANY','Guayaquil en cada paso':'Guayaquil, every step of the way','Omitir':'Skip','Siguiente':'Next','Empezar':'Get started','Comenzar':'Start',
 'Recorre la ciudad':'Walk the city','Explora Guayaquil con un mapa ilustrado y rutas pensadas para ti.':'Explore Guayaquil with an illustrated map and routes designed for you.',
@@ -1245,26 +1246,27 @@ const CITY=[
  {n:'Parque Forestal',cat:'Naturaleza',ic:'leaf',zona:'Sur · Av. Quito',lat:-2.2121,lng:-79.8950,hor:'Visitar de día',keys:'parque forestal laguna lago tortugas sur',d:'Antiguo hipódromo convertido en parque en 1968, con laguna, tortugas, gansos y paseos en bote.'},
  {n:'Bosque Protector Cerro Blanco',cat:'Naturaleza',ic:'leaf',zona:'Km 16 vía a la Costa · unos 30 min en auto',lat:-2.1865,lng:-80.0157,hor:'Todos los días 8:00–16:00',keys:'cerro blanco bosque seco monos aulladores senderos guacamayo naturaleza',d:'Reserva de bosque seco tropical con senderos, monos aulladores y el guacamayo de Guayaquil, ave endémica en peligro.'},
  {n:'Reserva Manglares Churute',cat:'Naturaleza',ic:'leaf',zona:'Km 49 vía Guayaquil–Machala · fuera de la ciudad',hor:'Consultar antes de ir',keys:'manglares churute manglar canoa reserva aves',d:'Reserva ecológica con siete especies de manglar y más de 300 especies de animales. Caminatas, paseos en canoa y observación de aves.'}];
-/* Entrada y visita de cada lugar. Llenar con datos confirmados; lo vacío se muestra como "Por confirmar".
+/* Entrada y visita de cada lugar. Llenar con datos confirmados; lo que falte simplemente no se muestra.
    adulto / reducido (niños, adultos mayores, estudiantes) / incluye / duracion / horario / verificado (fecha en que se confirmó) */
 const TICKETS={
  penas:{adulto:'Gratis',reducido:'Gratis',incluye:'Subida por los 444 escalones, faro y capilla del cerro',duracion:'1 h'},
  malecon:{adulto:'Gratis',reducido:'Gratis',incluye:'Paseo por el Malecón, jardines, La Rotonda y miradores',duracion:'Sin límite de tiempo'},
  cacao:{adulto:'Gratis · aporte voluntario',reducido:'Gratis',incluye:'Guía',duracion:'45 min'},
  seminario:{adulto:'Gratis',reducido:'Gratis',incluye:'Parque de las iguanas; la Catedral está al frente',duracion:'Sin límite de tiempo',horario:'Todos los días, 06:00 – 21:00'},
- plaza:{adulto:'Gratis',reducido:'Gratis',incluye:'',duracion:'20 min'},
- puerto:{adulto:'Gratis',reducido:'Gratis',incluye:'',duracion:'1 – 2 h'},
- historico:{adulto:'$4',reducido:'$2 niños',incluye:'',duracion:'2 – 3 h'},
+ plaza:{adulto:'Gratis',reducido:'Gratis',incluye:'Palacio Municipal, Palacio de la Gobernación y monumento a Sucre',duracion:'20 min'},
+ puerto:{adulto:'Gratis',reducido:'Gratis',incluye:'Paseo junto al río, Museo de la Música Popular y restaurantes',duracion:'1 – 2 h'},
+ historico:{adulto:'$4',reducido:'$2 niños',incluye:'Zona de vida silvestre, ciudad de 1900 y tradiciones del campo',duracion:'2 – 3 h'},
  catedral:{adulto:'$3 · recorrido Destino de Luz',reducido:'$1,50',incluye:'Vitrales, torres, museo de arte religioso, cafetería y pasaje comercial',duracion:'Recorrido 45 min – 1 h · iglesia sin límite',horario:'Recorridos todos los días, 09:00 – 17:00',verificado:'abr 2025'},
- 'Jardín Botánico de Guayaquil':{},'Zoológico El Pantanal':{adulto:'$10',reducido:'$5 niños',duracion:'1 h 30 min',verificado:'21 oct 2026'},'Parque Samanes':{adulto:'Gratis',reducido:'Gratis'},'Malecón del Salado':{adulto:'Gratis',reducido:'Gratis'},
- 'Puente Zigzag y Guayarte':{adulto:'Gratis',reducido:'Gratis'},'Parque Forestal':{},'Bosque Protector Cerro Blanco':{},'Reserva Manglares Churute':{}};
-function ticketCard(key,horario){const t=TICKETS[key]||{};const v=x=>x?esc(x):'<span class="tk-pend">Por confirmar</span>';
+ 'Jardín Botánico de Guayaquil':{adulto:'$3',reducido:'$1,50 · menores de 5 gratis',duracion:'2 h',incluye:'Sendero de orquídeas, mariposario, mirador y zona de picnic'},'Zoológico El Pantanal':{adulto:'$10',reducido:'$5 niños',duracion:'1 h 30 min',incluye:'Recorrido guiado',verificado:'21 oct 2026'},'Parque Samanes':{adulto:'Gratis',reducido:'Gratis',incluye:'Senderos, ciclovías y canchas'},'Malecón del Salado':{adulto:'Gratis',reducido:'Gratis',incluye:'Paseo, juegos, patio de comidas y fuentes'},
+ 'Puente Zigzag y Guayarte':{adulto:'Gratis',reducido:'Gratis',incluye:'Puente peatonal y plaza Guayarte'},'Parque Forestal':{adulto:'Gratis',reducido:'Gratis',incluye:'Laguna, áreas verdes y juegos'},
+ 'Bosque Protector Cerro Blanco':{adulto:'$5 · extranjeros $10',reducido:'$4 niños · $2,50 adultos mayores',duracion:'Desde 1 h 15 min',incluye:'Senderos de bosque seco; guía aparte desde $15'},'Reserva Manglares Churute':{duracion:'Día completo',incluye:'Senderos, manglar y paseo en canoa'}};
+function ticketCard(key,horario){const t=TICKETS[key]||{};const h=t.horario||horario;
+ const row=(ic,lbl,x)=>x?`<div class="tk-row"><span>${I(ic,'svg-s')}${lbl}</span><b>${esc(x)}</b></div>`:'';
+ const body=row('ticket','Adultos',t.adulto)+row('ticket','Niños y adultos mayores',t.reducido)+row('clock','Tiempo de visita',t.duracion)+row('clock','Horario',h)
+  +(t.incluye?`<div class="tk-inc"><span class="small muted">Qué incluye</span><span>${esc(t.incluye)}</span></div>`:'');
+ if(!body) return '';
  return `<div class="tk"><div class="row between"><h2 class="h3" style="margin:0">Entrada y visita</h2>${t.verificado?`<span class="small muted">Verificado ${esc(t.verificado)}</span>`:''}</div>
- <div class="tk-row"><span>${I('ticket','svg-s')}Adultos</span><b>${v(t.adulto)}</b></div>
- <div class="tk-row"><span>${I('ticket','svg-s')}Niños y adultos mayores</span><b>${v(t.reducido)}</b></div>
- <div class="tk-row"><span>${I('clock','svg-s')}Tiempo de visita</span><b>${v(t.duracion)}</b></div>
- <div class="tk-row"><span>${I('clock','svg-s')}Horario</span><b>${v(t.horario||horario)}</b></div>
- <div class="tk-inc"><span class="small muted">Qué incluye</span><span>${v(t.incluye)}</span></div></div>`;}
+ ${body}</div>`;}
 const CEN={lat:-2.1945,lng:-79.8818};
 function kmFrom(c){if(c.lat==null)return'';const R=6371,dl=(c.lat-CEN.lat)*Math.PI/180,dg=(c.lng-CEN.lng)*Math.PI/180,a=Math.sin(dl/2)**2+Math.cos(CEN.lat*Math.PI/180)*Math.cos(c.lat*Math.PI/180)*Math.sin(dg/2)**2;return `aprox. ${Math.round(2*R*Math.asin(Math.sqrt(a)))} km del centro`;}
 const cityLink=c=>c.lat!=null?`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`:`https://www.google.com/maps/search/${encodeURIComponent(c.n+' Guayaquil')}`;
