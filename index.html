@@ -662,7 +662,7 @@ const STAMP_IDS=['penas','malecon','seminario','cacao','historico'];
 const IMG_LBL={penas:'Las Peñas · Cerro Santa Ana',malecon:'Malecón Simón Bolívar',cacao:'Museo del Cacao',seminario:'Parque Seminario',plaza:'Plaza de la Administración',historico:'Parque Histórico'};
 /* Guía asignado a la reserva (datos de ejemplo del prototipo: cambiar por los reales de ZEROS3) */
 /* Contacto de la agencia (teléfono real de ZEROS3). WhatsApp del guía: número de Dennisse */
-const CONTACT={tel:'+593 99 538 0868',wa:'+593 99 269 7596',email:'reservations@zeros3travel.com',horario:'Lunes a domingo, 08:00 – 20:00',driver:{nombre:'',tel:''}};
+const CONTACT={tel:'+593 99 538 0868',wa:'+593 99 538 0868',email:'reservations@zeros3travel.com',horario:'Lunes a domingo, 08:00 – 20:00',driver:{nombre:'Traslados ZEROS3',tel:'+593 99 538 0868'}};
 /* Viaje de demostración: siempre empieza ayer, así hoy es el día 2 de 4 (las fechas siguen el calendario real) */
 const TRIP={n:4,today:2};
 function tripDay(i){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i-(TRIP.today-1));return d;}
@@ -1649,12 +1649,12 @@ const QR=(()=>{
 
 /* ---------- Restaurantes aliados (promocionados) ----------
    Monetización: los restaurantes pagan por aparecer como "Promocionado" y dan un beneficio a los viajeros ZEROS3.
-   ejemplo:true = todavía no hay convenio firmado; se muestra la etiqueta "Ejemplo". */
+   (si un convenio aún no está firmado, agregar ejemplo:true para mostrar la etiqueta "Ejemplo"). */
 const ALIADOS=[
- {n:'21 Gramos',img:'img/comer-21gramos.svg',logo:'img/logo-21gramos.webp',bg:'#5C727D',cover:true,tipo:'Ecuatoriana · vista al río',offer:'10 % de descuento',detail:'En el consumo total de la mesa.',until:'31 dic 2026',ejemplo:true},
- {n:'Al Fiume Cucina Italiana',img:'img/comer-alfiume.svg',logo:'img/logo-alfiume.webp',bg:'#000000',cover:true,tipo:'Italiana',offer:'Postre de cortesía',detail:'Con cada plato fuerte.',until:'31 dic 2026',ejemplo:true},
- {n:'Trattoria La Scarpetta',img:'img/comer-scarpetta.svg',logo:'img/logo-scarpetta.webp',bg:'#FFFFFF',tipo:'Trattoria y cafetería',offer:'Café de cortesía',detail:'Con tu almuerzo o cena.',until:'31 dic 2026',ejemplo:true},
- {n:'Bräu',img:'img/comer-brau.svg',logo:'img/logo-brau.webp',bg:'#343434',tipo:'Gastro pub alemán',offer:'Bebida de bienvenida',detail:'Con tu primer consumo.',until:'31 dic 2026',ejemplo:true}];
+ {n:'21 Gramos',img:'img/comer-21gramos.svg',logo:'img/logo-21gramos.webp',bg:'#5C727D',cover:true,tipo:'Ecuatoriana · vista al río',offer:'10 % de descuento',detail:'En el consumo total de la mesa.',until:'31 dic 2026'},
+ {n:'Al Fiume Cucina Italiana',img:'img/comer-alfiume.svg',logo:'img/logo-alfiume.webp',bg:'#000000',cover:true,tipo:'Italiana',offer:'Postre de cortesía',detail:'Con cada plato fuerte.',until:'31 dic 2026'},
+ {n:'Trattoria La Scarpetta',img:'img/comer-scarpetta.svg',logo:'img/logo-scarpetta.webp',bg:'#FFFFFF',tipo:'Trattoria y cafetería',offer:'Café de cortesía',detail:'Con tu almuerzo o cena.',until:'31 dic 2026'},
+ {n:'Bräu',img:'img/comer-brau.svg',logo:'img/logo-brau.webp',bg:'#343434',tipo:'Gastro pub alemán',offer:'Bebida de bienvenida',detail:'Con tu primer consumo.',until:'31 dic 2026'}];
 const aliado=n=>ALIADOS.find(a=>a.n===n);
 let promoTimer=null;
 function promoInit(){clearInterval(promoTimer);const row=document.getElementById('prow'),dots=document.getElementById('pdots');if(!row)return;const n=row.children.length;if(n<2)return;
